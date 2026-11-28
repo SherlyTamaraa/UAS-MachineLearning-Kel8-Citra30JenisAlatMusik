@@ -73,6 +73,53 @@ html, body, [class*="css"], [data-testid="stAppViewContainer"] {
 .stApp, [data-testid="stAppViewContainer"] { background:var(--bg) !important; }
 [data-testid="stHeader"] { height: 3.1rem !important; background: #F7F7F8 !important; }
 [data-testid="stToolbar"] { top: .35rem !important; }
+
+/* Hanya ubah warna simbol panah sidebar; tombol tetap transparan */
+[data-testid="stSidebarCollapsedControl"] button,
+[data-testid="stSidebarCollapseButton"] button {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Sidebar tertutup: simbol panah burgundy */
+[data-testid="stSidebarCollapsedControl"] button {
+  color: #713044 !important;
+}
+[data-testid="stSidebarCollapsedControl"] button svg,
+[data-testid="stSidebarCollapsedControl"] button svg *,
+[data-testid="stSidebarCollapsedControl"] button [data-testid="stIcon"],
+[data-testid="stSidebarCollapsedControl"] button span {
+  color: #713044 !important;
+  fill: #713044 !important;
+  stroke: #713044 !important;
+  opacity: 1 !important;
+}
+
+/* Sidebar terbuka: simbol panah krem */
+[data-testid="stSidebarCollapseButton"] button {
+  color: #F8EEE5 !important;
+}
+[data-testid="stSidebarCollapseButton"] button svg,
+[data-testid="stSidebarCollapseButton"] button svg *,
+[data-testid="stSidebarCollapseButton"] button [data-testid="stIcon"],
+[data-testid="stSidebarCollapseButton"] button span {
+  color: #F8EEE5 !important;
+  fill: #F8EEE5 !important;
+  stroke: #F8EEE5 !important;
+  opacity: 1 !important;
+}
+
+/* Hover tidak mengubah background tombol */
+[data-testid="stSidebarCollapsedControl"] button:hover,
+[data-testid="stSidebarCollapseButton"] button:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
 .block-container, [data-testid="stAppViewBlockContainer"] {
   max-width:1320px; padding:3.2rem 2.4rem 4rem !important;
 }
@@ -643,16 +690,16 @@ with st.sidebar:
                 <div class="brand-subtitle">Musical Instrument Classifier</div>
             </div>
         </div>
-        <div class="sidebar-label">WORKSPACE</div>
+        <div class="sidebar-label">NAVIGATION</div>
         """,
         unsafe_allow_html=True,
     )
 
     navigation_items = [
-        ("Beranda", "⌂"),
+        ("Home", "⌂"),
         ("Klasifikasi", "✦"),
         ("Evaluasi Model", "▤"),
-        ("Tentang", "ⓘ"),
+        ("About", "ⓘ"),
     ]
 
     for label, symbol in navigation_items:
@@ -673,7 +720,7 @@ with st.sidebar:
         <div class="sidebar-bottom">
             <div class="sidebar-stat"><span class="stat-dot"></span><span>30 instrument classes</span></div>
             <div class="sidebar-stat"><span class="stat-dot"></span><span>3 machine learning models</span></div>
-            <div class="sidebar-note">IMAGE CLASSIFICATION<br>ACADEMIC PROJECT · 2026</div>
+            <div class="sidebar-note">UAS MACHINE LEARNING TIB25 · 2026<br>Sherly Tamara - 535250068<br>Josephine Asnat - 535250072</div>
         </div>
         """,
         unsafe_allow_html=True,
