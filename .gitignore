@@ -1,0 +1,42 @@
+# Dataset
+dataset/
+
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+
+# TensorFlow cache
+results/tf_cache/
+
+# Model lama yang tidak digunakan app.py
+models/random_forest_model.pkl
+models/svm_model.pkl
+
+# Hasil eksperimen yang tidak digunakan app.py
+results/class_mapping.csv
+results/cnn_class_distribution.csv
+results/cnn_classification_report.csv
+results/cnn_confusion_matrix.csv
+results/cnn_metrics.csv
+results/cnn_training_history.csv
+results/dataset_metadata.csv
+results/random_forest_classification_report.csv
+results/random_forest_confusion_matrix.csv
+results/random_forest_metrics.csv
+results/random_forest_validation_candidates.csv
+results/svm_classification_report.csv
+results/svm_confusion matrix.csv
+results/svm_metrics.csv
+results/svm_validation_candidates.csv
+
+# System files
+.DS_Store
+Thumbs.db
