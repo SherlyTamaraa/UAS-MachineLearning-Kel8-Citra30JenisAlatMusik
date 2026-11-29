@@ -678,7 +678,7 @@ def render_result_card(result):
 # 6. SIDEBAR NAVIGATION
 # =========================================================
 if "page" not in st.session_state:
-    st.session_state["page"] = "Beranda"
+    st.session_state["page"] = "Home"
 
 with st.sidebar:
     st.markdown(
