@@ -13,10 +13,7 @@ import tensorflow as tf
 import matplotlib.pyplot as plt
 from PIL import Image, ImageOps
 
-
-# =========================================================
-# 1. PAGE CONFIG & DESIGN SYSTEM
-# =========================================================
+# PAGE CONFIG & DESIGN SYSTEM
 st.set_page_config(
     page_title="Sonora | Instrument Classifier",
     page_icon="🎼",
@@ -502,10 +499,7 @@ div[data-testid="stProgress"] [data-testid="stProgressBar"] { background:#914454
 </style>
 ''', unsafe_allow_html=True)
 
-
-# =========================================================
-# 2. LOAD MODELS
-# =========================================================
+# LOAD MODELS
 @st.cache_resource
 def load_models():
     required = [CNN_PATH, SVM_PATH, RF_PATH, CLASS_NAMES_PATH]
@@ -524,10 +518,7 @@ def load_models():
         raise ValueError("class_names.json harus berisi daftar 30 kelas.")
     return cnn, svm, rf, names
 
-
-# =========================================================
-# 3. PREPROCESSING — KEEP CONSISTENT WITH TRAINING
-# =========================================================
+# PREPROCESSING
 def preprocess_for_cnn(image):
     arr = tf.keras.utils.img_to_array(image.convert("RGB"))
     arr = tf.image.resize(arr, CNN_IMAGE_SIZE)
@@ -593,10 +584,7 @@ def class_name(index, names):
     index = int(index)
     return names[index] if 0 <= index < len(names) else f"Unknown ({index})"
 
-
-# =========================================================
-# 4. PREDICTION
-# =========================================================
+# PREDICTION
 def top_items(scores, names, count=3):
     indices = np.argsort(scores)[::-1][:count]
     return [(names[int(i)], float(scores[int(i)])) for i in indices]
@@ -639,10 +627,7 @@ def predict_all(image, image_bytes, cnn, svm, rf, names):
         },
     ]
 
-
-# =========================================================
-# 5. REUSABLE UI
-# =========================================================
+# REUSABLE UI
 def section_heading(eyebrow, title, description=None):
     st.markdown(f'<div class="eyebrow">{eyebrow}</div>', unsafe_allow_html=True)
     st.markdown(f'<div class="section-title">{title}</div>', unsafe_allow_html=True)
@@ -673,10 +658,7 @@ def render_result_card(result):
                 st.write(f"**{label}** · {value * 100:.2f}%")
                 st.progress(min(max(value, 0.0), 1.0))
 
-
-# =========================================================
-# 6. SIDEBAR NAVIGATION
-# =========================================================
+# SIDEBAR NAVIGATION
 if "page" not in st.session_state:
     st.session_state["page"] = "Home"
 
@@ -726,10 +708,7 @@ with st.sidebar:
         unsafe_allow_html=True,
     )
 
-
-# =========================================================
-# 7. LOAD MODELS
-# =========================================================
+# LOAD MODELS
 try:
     cnn_model, svm_model, rf_model, class_names = load_models()
     models_ready = True
@@ -737,10 +716,7 @@ except Exception as exc:
     models_ready = False
     load_error = str(exc)
 
-
-# =========================================================
-# 8. PAGES
-# =========================================================
+# PAGES
 if page == "Home":
     st.markdown(
         """
@@ -879,9 +855,7 @@ elif page == "Klasifikasi":
             unsafe_allow_html=True,
         )
 
-    # =====================================================
-    # RIWAYAT KLASIFIKASI
-    # =====================================================
+    # History Klasifikasi
     st.markdown('<div style="height:28px;"></div>', unsafe_allow_html=True)
     st.divider()
     section_heading(
