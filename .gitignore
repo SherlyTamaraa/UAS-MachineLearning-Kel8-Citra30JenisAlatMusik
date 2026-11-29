@@ -36,6 +36,7 @@ results/svm_classification_report.csv
 results/svm_confusion matrix.csv
 results/svm_metrics.csv
 results/svm_validation_candidates.csv
+results/hog_features/
 
 # System files
 .DS_Store

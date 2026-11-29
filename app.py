@@ -741,7 +741,7 @@ except Exception as exc:
 # =========================================================
 # 8. PAGES
 # =========================================================
-if page == "Beranda":
+if page == "Home":
     st.markdown(
         """
         <div class="hero">
@@ -1038,7 +1038,7 @@ elif page == "Evaluasi Model":
         unsafe_allow_html=True,
     )
 
-elif page == "Tentang":
+elif page == "About":
     section_heading("ABOUT THE PROJECT", "Mengenal Sonora", "Aplikasi klasifikasi citra untuk mengenali 30 jenis alat musik.")
     st.markdown(
         """
